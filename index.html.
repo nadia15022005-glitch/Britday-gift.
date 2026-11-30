@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Gift 🎂</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#163e91,#e63946);
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+}
+
+.slide {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 20px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  animation: fade 0.7s;
+}
+
+.slide.active {
+  display: flex;
+}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(15px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.card {
+  background: rgba(255,255,255,.15);
+  border: 2px solid rgba(255,255,255,.4);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 28px 20px;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: 0 10px 30px #1114;
+}
+
+.cat {
+  font-size: 65px;
+  margin: 10px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% {transform:translateY(-10px);}
+}
+
+h1 {font-size:30px;}
+p {line-height:1.8;}
+
+button {
+  border: none;
+  background: #ff405b;
+  color: white;
+  border-radius: 30px;
+  padding: 13px 24px;
+  margin: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #1113;
+}
+
+button:hover {
+  transform: scale(1.06);
+  background: #ff6b81;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  background: #244fa0;
+  border: 2px solid white;
+}
+
+#message {
+  min-height: 100px;
+  white-space: pre-line;
+}
+
+.cat-game {
+  font-size: 45px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.progress {
+  margin-bottom: 15px;
+  font-size: 13px;
+  opacity: .9;
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  animation: fall 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(360deg);}
+}
+
+input {
+  padding: 12px;
+  border-radius: 15px;
+  border: none;
+  width: 90%;
+  margin: 10px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDE 1 -->
+<section class="slide active" id="s1">
+<div class="card">
+<div class="cat">🐱🎀</div>
+<h1>HAPPY BIRTHDAY!</h1>
+<h2>🎂 Milloooo 🎂</h2>
+<p>Ada hadiah kecil spesial buat kamu!</p>
+<p>Siap membuka kejutan hari ini?</p>
+<button onclick="go(2)">BUKA HADIAH 🎁</button>
+</div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide" id="s2">
+<div class="card">
+<div class="progress">SLIDE 2 / 5</div>
+<div class="cat">🐱💙</div>
+<h1>Dear Birthday Person!</h1>
+<p id="message"></p>
+<button onclick="go(3)">LANJUT 💌</button>
+</div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide" id="s3">
+<div class="card">
+<div class="progress">SLIDE 3 / 5</div>
+<div class="cat">🐱❤️</div>
+<h1>QUIZ TIME! 🎮</h1>
+<p>Yuk jawab pertanyaan dari si kucing!</p>
+<p><b>Apa yang paling identik dengan ulang tahun?</b></p>
+
+<button class="choice" onclick="answer(false)">📚 Buku sekolah</button>
+<button class="choice" onclick="answer(true)">🎂 Kue ulang tahun</button>
+<button class="choice" onclick="answer(false)">☂️ Payung</button>
+
+<p id="quizResult"></p>
+<button id="quizNext" style="display:none" onclick="go(4)">LANJUT 🐾</button>
+</div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide" id="s4">
+<div class="card">
+<div class="progress">SLIDE 4 / 5</div>
+<div class="cat">🐱🔍</div>
+<h1>CARI KUCINGNYA!</h1>
+<p>Ada 3 kucing tersembunyi di bawah ini. Temukan semuanya!</p>
+
+<div id="cats">
+<span class="cat-game" onclick="findCat(this)">🎁</span>
+<span class="cat-game" onclick="findCat(this)">🐟</span>
+<span class="cat-game" onclick="findCat(this)">🎀</span>
+<span class="cat-game" onclick="findCat(this)">🌸</span>
+<span class="cat-game" onclick="findCat(this)">🍰</span>
+<span class="cat-game" onclick="findCat(this)">⭐</span>
+</div>
+
+<p id="catResult">Kucing ditemukan: 0/3</p>
+<button id="catNext" style="display:none" onclick="go(5)">BUKA KEJUTAN 🎉</button>
+</div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide" id="s5">
+<div class="card">
+<div class="progress">SLIDE 5 / 5</div>
+<div class="cat">🐱🎂🐱</div>
+<h1>HAPPY BIRTHDAY!</h1>
+<h2>🎂🎉🎈</h2>
+<p>
+Selamat ulang tahun, Milloooo!
+
+Semoga hari-harimu dipenuhi kebahagiaan,
+semoga semua harapan baikmu tercapai,
+dan semoga selalu ada alasan untuk tersenyum.
+
+Terima kasih sudah menjadi seseorang
+yang begitu spesial.
+
+Jangan lupa bahagia, ya! 💙❤️
+</p>
+
+<h1>LOVE YOU! 💗</h1>
+<button onclick="celebrate()">KLIK UNTUK KEJUTAN 💝</button>
+<p id="surprise"></p>
+<button onclick="go(1)">ULANGI DARI AWAL 🔄</button>
+</div>
+</section>
+
+<script>
+function go(number) {
+  document.querySelectorAll('.slide').forEach(s => {
+    s.classList.remove('active');
+  });
+
+  document.getElementById('s' + number)
+    .classList.add('active');
+
+  window.scrollTo(0,0);
+}
+
+const birthdayText =
+`Selamat ulang tahun!
+
+Hari ini adalah hari yang spesial.
+Semoga bertambahnya usia membawa
+banyak kebahagiaan dan pengalaman indah.
+
+Tetap jadi diri sendiri,
+terus semangat mengejar impian,
+dan jangan lupa tersenyum setiap hari!
+
+Semoga semua doa baik menjadi kenyataan. 💙❤️`;
+
+let index = 0;
+
+function typeText() {
+  if(index < birthdayText.length) {
+    document.getElementById('message').textContent +=
+      birthdayText.charAt(index);
+    index++;
+    setTimeout(typeText, 40);
+  }
+}
+typeText();
+
+function answer(correct) {
+  const result = document.getElementById('quizResult');
+
+  if(correct) {
+    result.textContent = 'BENAR! Yeay! 🥳🐱';
+    document.getElementById('quizNext').style.display = 'inline-block';
+  } else {
+    result.textContent = 'Ups! Coba lagi ya! 😹';
+  }
+}
+
+let found = 0;
+
+function findCat(element) {
+  if(element.dataset.found) return;
+
+  element.dataset.found = 'yes';
+  element.textContent = '🐱';
+  found++;
+
+  document.getElementById('catResult').textContent =
+    'Kucing ditemukan: ' + found + '/3';
+
+  if(found >= 3) {
+    document.getElementById('catResult').textContent =
+      'YEAY! SEMUA KUCING DITEMUKAN! 🐱🎉';
+
+    document.getElementById('catNext').style.display =
+      'inline-block';
+  }
+}
+
+function celebrate() {
+  document.getElementById('surprise').innerHTML =
+    '💙❤️🎉 SURPRISE! 🎉❤️💙<br><br>' +
+    'Kamu adalah bagian dari cerita indah. ' +
+    'Semoga tahun ini menjadi tahun terbaikmu! 🐱💗';
+
+  for(let i=0;i<40;i++) {
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = ['💙','❤️','🎉','🐱','💗'][
+      Math.floor(Math.random()*5)
+    ];
+    heart.style.left = Math.random()*100+'vw';
+    heart.style.animationDuration =
+      (2+Math.random()*4)+'s';
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
